@@ -71,7 +71,7 @@ export function AppForm({ initial, defaultKind }: { initial?: AppRow; defaultKin
     scan_status: initial?.scan_status ?? "pending",
     approval_status: initial?.approval_status ?? "pending",
     is_featured: initial?.is_featured ?? false,
-    is_published: initial?.is_published ?? false,
+    is_published: initial?.is_published ?? (initial?.kind ?? defaultKind) === "website",
   });
   const [icon, setIcon] = useState(initial?.icon_url ?? "");
   const [banner, setBanner] = useState(initial?.banner_url ?? "");
