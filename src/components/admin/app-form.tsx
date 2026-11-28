@@ -208,7 +208,9 @@ export function AppForm({ initial, defaultKind }: { initial?: AppRow; defaultKin
       is_published: f.is_published,
       updated_at: new Date().toISOString(),
       website_url: kind === "website" ? f.website_url.trim() : null,
-      android_app_id: kind === "website" ? linkedAndroidAppId : null,
+      // Omit the optional link when empty so website creation also works while
+      // an older Supabase schema is waiting for the migration to be applied.
+      ...(kind === "website" && linkedAndroidAppId ? { android_app_id: linkedAndroidAppId } : {}),
       ...(kind === "apk"
         ? {
             apk_path: apk!.path,
