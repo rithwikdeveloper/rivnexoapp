@@ -10,6 +10,17 @@ begin
   if not exists (
     select 1
     from pg_constraint
+    where conname = 'apps_android_app_id_fkey'
+      and conrelid = 'public.apps'::regclass
+  ) then
+    alter table public.apps
+      add constraint apps_android_app_id_fkey
+      foreign key (android_app_id) references public.apps(id) on delete set null;
+  end if;
+
+  if not exists (
+    select 1
+    from pg_constraint
     where conname = 'website_android_app_kind_check'
       and conrelid = 'public.apps'::regclass
   ) then
